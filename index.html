@@ -292,7 +292,7 @@ footer{padding:22px 0 40px;font:12px var(--mono);color:var(--dim);border-top:1px
       </article>
 
       <article class="pcard">
-        <div class="media"><img src="https://raw.githubusercontent.com/silverajat/lift-tracker/main/docs/photos/pod_underside.jpg" alt="Pod v2 on its strap, underside up: black board with two gold charging contacts and the text LIFT POD v2, silverajat 2026" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover"><span class="cap">pod v2 as built: the board is its underside</span></div>
+        <div class="media"><img src="https://raw.githubusercontent.com/silverajat/lift-tracker/main/docs/images/demo_preacher_curl.gif" alt="A set of preacher curls filmed from the machine, with a rep counter ticking from 0 to 8 above a trace of the pod's forearm-turn signal" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover"><span class="cap">a real set: 8 reps, counted by the pod</span></div>
         <div class="body">
           <div class="top"><span class="ref"><b>U4</b>Wearable</span><span class="status ok">Built · in daily use</span></div>
           <h3>Lift tracker wearable</h3>
@@ -300,7 +300,7 @@ footer{padding:22px 0 40px;font:12px var(--mono);color:var(--dim);border-top:1px
           <ul class="facts">
             <li><b>32 of 33</b> real sets counted exactly on the prototype, all within one rep; the Kotlin counter is checked against a Python reference model in CI</li>
             <li>My own 4-layer board (nRF52840, LSM6DSV16X), <b>0.55 mm thinner than a Fitbit Air</b>, charging on its charger, firmware updates over Bluetooth</li>
-            <li>Bring-up: debugged a board that killed its battery, a sealed pod with no reset button (added a watchdog) and a 25%-in-two-hours battery drain</li>
+            <li>Bring-up: debugged a board that killed its battery, a 25%-in-two-hours drain, and a sealed pod stuck in a Bluetooth restart loop, recovered with hand-held wires on the debug pads</li>
           </ul>
           <div class="links"><a href="https://github.com/silverajat/lift-tracker" target="_blank" rel="noopener">Repo ↗</a></div>
         </div>
