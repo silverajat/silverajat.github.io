@@ -218,6 +218,7 @@ footer{padding:22px 0 40px;font:12px var(--mono);color:var(--dim);border-top:1px
       <div class="row"><span class="p">PASS</span><span class="v">102,044 / 102,044</span><span class="d">market events from a 69-minute real feed, FPGA matching engine identical to the C++ reference</span></div>
       <div class="row"><span class="p">PASS</span><span class="v">3.4 µs p50</span><span class="d">packet to trading features in the FPGA engine (p99 7.6 µs), down from 8.8 µs</span></div>
       <div class="row"><span class="p">PASS</span><span class="v">32 / 33</span><span class="d">real gym sets counted exactly by my wearable (prototype pod), all 33 within one rep</span></div>
+      <div class="row"><span class="p">PASS</span><span class="v">Taped out</span><span class="d">my first chip: a Tiny Tapeout tile on GlobalFoundries 180 nm, with tests, layout, precheck and gate-level checks all passing</span></div>
       <div class="row"><span class="p">PASS</span><span class="v">3,809 values</span><span class="d">of real market data through my Tiny Tapeout block (1×2 tiles), matching the model</span></div>
     </div>
   </div>
@@ -248,6 +249,22 @@ footer{padding:22px 0 40px;font:12px var(--mono);color:var(--dim);border-top:1px
       </div>
     </article>
 
+    <article class="feat">
+      <div class="media"><img src="https://raw.githubusercontent.com/silverajat/tt-ledctl-pixel/main/docs/images/gf26g_3d_angle.jpg" alt="3D view of my chip's layout: a 1×1 Tiny Tapeout tile on GlobalFoundries 180 nm" loading="lazy"></div>
+      <div class="body">
+        <div class="top"><span class="ref"><b>U5</b>Silicon</span><span class="status ok">Submitted · 10 Dec 2026</span></div>
+        <h3>My first chip: the ledctl pixel engine</h3>
+        <p>The light engine of my LED controller, taped out as a 1×1 Tiny Tapeout tile on GlobalFoundries 180 nm: brightness curve, temporal dithering, WS2812B output and two PWM channels, fed byte by byte by the board's FPGA. It needs no frame memory, so it fits in one tile.</p>
+        <ul class="facts">
+          <li>Submitted to <b>Tiny Tapeout GF 26g</b> at the NUS Make Your Own Chip workshop</li>
+          <li>cocotb tests, layout, precheck and gate-level tests <b>all pass</b> · 49.6% of the tile used</li>
+          <li>The LED board has the chip's sockets and runs the same Verilog on its FPGA until the chip arrives</li>
+        </ul>
+        <div class="chips">Verilog · cocotb · LibreLane · GF180 · KLayout</div>
+        <div class="links"><a href="https://github.com/silverajat/tt-ledctl-pixel" target="_blank" rel="noopener">Chip repo ↗</a></div>
+      </div>
+    </article>
+
     <div class="grid">
       <article class="pcard">
         <div class="media">
@@ -262,12 +279,12 @@ footer{padding:22px 0 40px;font:12px var(--mono);color:var(--dim);border-top:1px
           <span class="cap">concept floorplan · 8×4 tiles</span>
         </div>
         <div class="body">
-          <div class="top"><span class="ref"><b>U3</b>ASIC</span><span class="status">In progress · Jan 2027</span></div>
+          <div class="top"><span class="ref"><b>U3</b>ASIC</span><span class="status">In progress · due 18 Jan 2027</span></div>
           <h3>Protocol emulator ASIC</h3>
           <p>A small chip that runs wire protocols as programs, so the same silicon can speak UART, SPI, I2C or CAN. My entry for Jane Street's open ASIC competition (Tiny Tapeout, IHP 130 nm).</p>
           <ul class="facts">
-            <li>Prototyped on the FPGA of my own LED-controller board</li>
-            <li>cocotb tests against a Python reference model</li>
+            <li>Running on the FPGA of my own LED-controller board, talking to real chips</li>
+            <li>Checked clock by clock against a Python golden model, plus gate-level simulation</li>
           </ul>
           <div class="links"><span class="na">Repo goes public with the submission (Jan 2027)</span></div>
         </div>
@@ -279,13 +296,14 @@ footer{padding:22px 0 40px;font:12px var(--mono);color:var(--dim);border-top:1px
           <span class="cap">the real board, synced to a song</span>
         </div>
         <div class="body">
-          <div class="top"><span class="ref"><b>J2</b>LED controller</span><span class="status ok">Working</span></div>
+          <div class="top"><span class="ref"><b>J2</b>LED controller</span><span class="status ok">Done</span></div>
           <h3>Music-sync LED controller</h3>
-          <p>My own 4-layer board with a Gowin GW2AR-18 FPGA and an ESP32-C3. It lights my room in time with whatever is playing.</p>
+          <p>My own 4-layer board with a Gowin GW2AR-18 FPGA and an ESP32-C3. It turns whatever is playing into a light show on a 115-LED strip.</p>
           <ul class="facts">
             <li>I2S mic input, 3-band filter bank and beat detector in Verilog</li>
             <li>When the flash programmer failed, I wrote a <b>JTAG loader</b> so the ESP32 configures the FPGA at every boot</li>
-            <li>Phone and laptop control over Bluetooth</li>
+            <li>A laptop "music brain" finds beats, bars, drops and genre; the FPGA drives the strip at 60 fps with its own brightness curve and dithering</li>
+            <li>Its LED engine became <b>my first chip</b> (above)</li>
           </ul>
           <div class="links"><a href="https://github.com/silverajat/ledctl" target="_blank" rel="noopener">Repo ↗</a></div>
         </div>
@@ -360,12 +378,12 @@ footer{padding:22px 0 40px;font:12px var(--mono);color:var(--dim);border-top:1px
       </div>
       <aside class="side">
         <h5>Education</h5>
-        <div><b>National University of Singapore</b><br><span>B.Eng. Electrical Engineering, 2025–2029<br>Advanced Electronics · Minor in Data Science<br>GPA 4.6 / 5.0</span></div>
+        <div><b>National University of Singapore</b><br><span>B.Eng. Electrical Engineering, 2025–2029<br>Advanced Electronics<br>GPA 4.6 / 5.0</span></div>
         <h5>Awards</h5>
         <div><b>Gold Medal & Best Project</b> <span>· JISF 2023, 1st of 77 teams</span></div>
         <div><b>Gold Award</b> <span>· VANDA International Science Competition, 11th globally</span></div>
         <h5>Tools</h5>
-        <div class="tools">Verilog · cocotb · Vivado · Gowin EDA · Verilator · RISC-V · Tiny Tapeout · KiCad · C/C++ · Python · Kotlin</div>
+        <div class="tools">Verilog · cocotb · Vivado · Gowin EDA · Verilator · RISC-V · Tiny Tapeout · LibreLane · KiCad · C/C++ · Python · Kotlin</div>
       </aside>
     </div>
   </div>
